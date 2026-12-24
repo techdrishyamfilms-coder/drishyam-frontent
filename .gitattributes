@@ -1,0 +1,12 @@
+**/REEL_230517_CONVERTED.mp4 filter=lfs diff=lfs merge=lfs -text
+**/*.mov filter=lfs diff=lfs merge=lfs -text
+src/assets/RUKH/Rukh.mp4 filter=lfs diff=lfs merge=lfs -text
+src/assets/**/*.CR2 filter=lfs diff=lfs merge=lfs -text
+src/assets/**/*.ARW filter=lfs diff=lfs merge=lfs -text
+src/assets/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+src/assets/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+src/assets/**/*.png filter=lfs diff=lfs merge=lfs -text
+src/assets/**/*.tif filter=lfs diff=lfs merge=lfs -text
+src/assets/**/*.webp filter=lfs diff=lfs merge=lfs -text
+src/assets/**/*.jfif filter=lfs diff=lfs merge=lfs -text
+src/assets/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
