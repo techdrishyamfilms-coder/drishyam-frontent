@@ -58,6 +58,7 @@ export default function FilmCatalog({ onNavigate }) {
           {films.map((item, index) => (
             <video key={item.title}
               className={`catalog-media ${index === activeFilmIndex ? "is-active" : ""}`}
+              style={{ "--mobile-video-scale": item.mobileVideoScale }}
               src={nearCatalog && index === activeFilmIndex ? item.video : undefined}
               autoPlay muted loop={!item.startAt} playsInline preload="none"
               onLoadedMetadata={(event) => startVideoAt(event, item.startAt)}

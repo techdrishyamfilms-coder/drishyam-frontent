@@ -10997,7 +10997,7 @@ body.menu-is-open {
     }
 
     .home-page .catalog-frame .catalog-media {
-        transform: scale(1.05);
+        transform: scale(var(--mobile-video-scale, 1.05));
         animation: none;
     }
 

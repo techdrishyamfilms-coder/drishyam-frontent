@@ -46,6 +46,7 @@ export const slides = [
   };
 });
 
+// Mobile cover scale excludes the black bars encoded in each source video.
 export const films = [
   {
     title: "MASAAN",
@@ -62,6 +63,7 @@ export const films = [
       "FILMFARE AWARD · BEST DEBUT DIRECTOR",
     ],
     video: masaanHeroSliderVideo,
+    mobileVideoScale: 1.05,
   },
   {
     title: "SIYA",
@@ -77,6 +79,7 @@ export const films = [
       "JAGRAN FILM FESTIVAL · BEST DIRECTOR",
     ],
     video: siyaHeroSliderVideo,
+    mobileVideoScale: 1.36,
   },
   {
     title: "DHANAK",
@@ -93,6 +96,7 @@ export const films = [
       "BEST CHILDREN'S FEATURE · CINEMA IN SNEAKERS, POLAND",
     ],
     video: dhanakHeroSliderVideo,
+    mobileVideoScale: 1.34,
   },
   {
     title: "NEWTON",
@@ -109,5 +113,6 @@ export const films = [
       "ASIA PACIFIC SCREEN AWARDS · BEST ACTOR",
     ],
     video: newtonHeroSliderVideo,
+    mobileVideoScale: 1.27,
   },
 ];
