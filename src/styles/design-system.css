@@ -4145,34 +4145,67 @@ main .site-header.is-scrolled {
     }
 }
 
-/* Keep the featured-film awards in the desktop-style vertical rail on phones. */
-@media (max-width: 800px) {
+/* Keep the awards legible against bright footage and clear of the header and dots. */
+@media (max-width: 800px), (max-width: 1024px) and (max-height: 540px) {
+    .home-page .catalog-siena-overlay {
+        background: linear-gradient(to left, #0005, transparent 36%);
+    }
+
     .home-page .siena-acclaim {
-        top: 50%;
-        right: 8px;
+        top: calc(50% + 10px);
+        right: clamp(8px, 3vw, 22px);
         left: auto;
-        width: 68px;
+        width: clamp(82px, 24vw, 124px);
         transform: translateY(-50%);
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: clamp(12px, 3.6svh, 32px);
         z-index: 3;
     }
 
     .home-page .siena-acclaim div {
-        gap: 2px;
+        gap: 4px;
         align-content: center;
     }
 
     .home-page .siena-acclaim .festival-laurel {
-        width: 36px;
-        height: 23px;
-        margin-inline: auto;
+        width: clamp(44px, min(14vw, 10svh), 68px);
+        height: auto;
+        opacity: 0.94;
     }
 
     .home-page .siena-acclaim strong {
-        font-size: 7px;
-        line-height: 1.1;
+        font-size: clamp(9px, min(2.6vw, 1.9svh), 12px);
+        line-height: 1.16;
         letter-spacing: -0.02em;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 359px) {
+    .home-page .siena-copy h2 {
+        font-size: 16vw;
+    }
+}
+
+@media (min-width: 480px) and (max-width: 1024px) and (max-height: 500px) {
+    .home-page .siena-acclaim {
+        width: min(42vw, 268px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 12px;
+    }
+
+    .home-page .siena-acclaim .festival-laurel {
+        width: clamp(44px, 13svh, 60px);
+    }
+
+    .home-page .siena-acclaim strong {
+        font-size: clamp(9px, 1.5vw, 11px);
+    }
+
+    .home-page .siena-acclaim div:nth-child(3):last-child {
+        grid-column: 1 / -1;
+        width: calc(50% - 6px);
+        justify-self: center;
     }
 }
 
