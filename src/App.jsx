@@ -26,6 +26,7 @@ import FilmDetailPage from "./pages/filmography/FilmDetailPage";
 import InternationalFilmsPage from "./pages/filmography/FilmCollectionPage";
 import DrishyamPlayPage from "./pages/filmography/DrishyamPlayPage";
 import LoadingOverlay from "./components/LoadingOverlay";
+import { applySiteSettings } from "./lib/siteSettings";
 
 export default function App() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -49,6 +50,9 @@ export default function App() {
   }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = "light";
+  }, []);
+  useEffect(() => {
+    void applySiteSettings();
   }, []);
   useTicketSound();
   const archivePath = currentPath.replace(/\/$/, "");
