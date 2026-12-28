@@ -1229,6 +1229,12 @@ main .site-header .side-links button:focus-visible {
     white-space: nowrap;
 }
 
+@media (max-width: 800px) {
+    .home-page .hero-carousel-controls {
+        display: none !important;
+    }
+}
+
 @media (hover: hover) {
     .hero-carousel-arrow:hover {
         color: var(--brand-accent);
