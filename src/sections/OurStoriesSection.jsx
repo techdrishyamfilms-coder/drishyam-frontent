@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import storyVideo from "../assets/videos/DrishyamFilms.mp4";
-import whiteLogo from "../assets/logo/white-logo.svg";
 import TicketButton from "../components/TicketButton";
 import Arrow from "../components/Arrow";
 
@@ -102,7 +101,6 @@ export default function OurStoriesSection() {
         {(!started || showIntro) && (
           <button className="premiere-cover-play premiere-story-play" type="button" onClick={startStory}
             aria-label={started ? "Unmute Our Story video" : "Play Our Story video"}>
-            <img className="premiere-story-logo" src={whiteLogo} alt="Drishyam Films" />
             {!started && <span className="premiere-story-play-icon" aria-hidden="true">&#9654;</span>}
           </button>
         )}
