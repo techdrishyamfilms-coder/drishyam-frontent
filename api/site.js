@@ -19,6 +19,22 @@ function markServerScripts(markup) {
   );
 }
 
+function assetContentType(filePath) {
+  const types = {
+    ".js": "application/javascript; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".woff2": "font/woff2",
+    ".woff": "font/woff",
+    ".mp4": "video/mp4",
+    ".webp": "image/webp",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".png": "image/png",
+    ".svg": "image/svg+xml",
+  };
+  return types[path.extname(filePath).toLowerCase()] || "application/octet-stream";
+}
+
 function buildHeadMarkup(settings) {
   const tags = [];
   const addMeta = (property, content) => {
@@ -38,7 +54,18 @@ function buildHeadMarkup(settings) {
   return `${tags.join("\n    ")}\n    ${markServerScripts(settings.header_script)}`;
 }
 
-export default async function handler(_request, response) {
+export default async function handler(request, response) {
+  const requestPath = new URL(request.url || "/", `https://${request.headers?.host || "drishyamfilms.com"}`).pathname;
+  if (requestPath.startsWith("/assets/")) {
+    const assetPath = path.join(process.cwd(), "dist", requestPath);
+    if (assetPath.startsWith(path.join(process.cwd(), "dist", "assets")) && fs.existsSync(assetPath)) {
+      response.setHeader("Content-Type", assetContentType(assetPath));
+      response.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+      return response.status(200).send(fs.readFileSync(assetPath));
+    }
+    return response.status(404).send("Not found");
+  }
+
   let settings = {};
 
   try {
