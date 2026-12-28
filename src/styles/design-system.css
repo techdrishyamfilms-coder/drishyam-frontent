@@ -3120,8 +3120,12 @@ main.about-page {
     /* Fill the mobile viewport completely so the next section does not leave
        an empty grey band below the featured film. */
     .home-page .catalog-stage {
-        height: 100svh;
+        height: 100dvh;
         min-height: 0;
+    }
+
+    .home-page .catalog-frame {
+        min-height: 100dvh;
     }
 
     .home-page .catalog-section-heading {
