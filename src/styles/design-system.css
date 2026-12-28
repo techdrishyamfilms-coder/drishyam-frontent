@@ -1236,9 +1236,9 @@ main .site-header .side-links button:focus-visible {
 
     /* Crop the source video's baked-in black bands on mobile only. */
     .home-page .hero {
-        height: 100svh;
-        min-height: 0;
-        max-height: none;
+        height: 76svh;
+        min-height: 430px;
+        max-height: 760px;
     }
 
     .home-page .hero-media {
@@ -1246,7 +1246,7 @@ main .site-header .side-links button:focus-visible {
         height: 100%;
         object-fit: cover;
         object-position: center;
-        transform: scale(1.28);
+        transform: scale(1.05);
     }
 }
 
