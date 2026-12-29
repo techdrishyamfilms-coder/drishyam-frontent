@@ -1,4 +1,4 @@
-export const contactEmail = "hello@drishyamfilms.com";
+export const contactEmail = "info@drishyamfilms.com";
 
 export const socialProfiles = [
   { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/drishyamfilms/" },
