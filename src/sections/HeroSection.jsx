@@ -7,10 +7,29 @@ import Arrow from "../components/Arrow";
 export default function HeroSection({ activeSlide, setActiveSlide, rotating }) {
   const start = useRef(null);
   const videoRef = useRef(null);
+  const lastSlide = useRef(activeSlide);
   const hero = slides[activeSlide];
   preload(hero.poster, { as: "image", fetchPriority: "high" });
   const [mediaPlaying, setMediaPlaying] = useState(false);
+  const [outgoingSlide, setOutgoingSlide] = useState(null);
+  const [isTransitioning, setIsTransitioning] = useState(false);
   const activeVideo = rotating ? hero.preview : sliderVideos[activeSlide];
+
+  useEffect(() => {
+    if (lastSlide.current === activeSlide) return undefined;
+
+    setOutgoingSlide(lastSlide.current);
+    setIsTransitioning(true);
+    lastSlide.current = activeSlide;
+
+    const timer = setTimeout(() => {
+      setOutgoingSlide(null);
+      setIsTransitioning(false);
+    }, 1200);
+
+    return () => clearTimeout(timer);
+  }, [activeSlide]);
+
   useEffect(() => {
     setMediaPlaying(false);
     const video = videoRef.current;
@@ -62,7 +81,15 @@ export default function HeroSection({ activeSlide, setActiveSlide, rotating }) {
         start.current = null;
         if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1);
       }}>
-      <video ref={videoRef} key={activeVideo} className="hero-media"
+      {outgoingSlide !== null && (
+        <video key={`outgoing-${outgoingSlide}`} className="hero-media hero-media-outgoing"
+          poster={slides[outgoingSlide].poster} autoPlay loop muted playsInline preload="auto"
+          aria-hidden="true">
+          {rotating && <source media="(max-width: 768px)" src={slides[outgoingSlide].mobilePreview} type="video/mp4" />}
+          <source src={rotating ? slides[outgoingSlide].preview : sliderVideos[outgoingSlide]} type="video/mp4" />
+        </video>
+      )}
+      <video ref={videoRef} key={activeVideo} className={`hero-media${isTransitioning ? " hero-media-entering" : ""}`}
         poster={hero.poster} autoPlay loop muted playsInline preload="auto"
         onPlaying={() => setMediaPlaying(true)}
         aria-hidden="true">
