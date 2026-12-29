@@ -222,6 +222,28 @@ button {
     }
 }
 
+/* Keep the previous hero clip underneath the next one so slide changes read
+   as a quiet crossfade instead of a visible carousel movement. */
+.hero-media-outgoing {
+    z-index: 0;
+    animation: heroVideoFadeOut 1.2s ease both;
+}
+
+.hero-media-entering {
+    z-index: 1;
+    animation: heroVideoFadeIn 1.2s ease both;
+}
+
+@keyframes heroVideoFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes heroVideoFadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
 .hero-wash {
     display: none;
     position: absolute;
