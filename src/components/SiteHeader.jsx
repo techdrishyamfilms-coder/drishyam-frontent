@@ -3,7 +3,14 @@ import { useEffect, useState } from "react";
 import whiteLogo from "../assets/logo/white-logo.svg";
 import pinkLogo from "../assets/logo/pink.png";
 
-export default function SiteHeader({ onNavigate, currentPath }) {
+const defaultMenuItems = [
+  { label: "Our Films", href: "/film-details" },
+  { label: "Drishyam Films International", href: "/international-films" },
+  { label: "Drishyam Play", href: "/drishyam-play" },
+  { label: "Let's connect", href: "/contact-us" },
+];
+
+export default function SiteHeader({ onNavigate, currentPath, chrome = {} }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [logoHovered, setLogoHovered] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -30,6 +37,8 @@ export default function SiteHeader({ onNavigate, currentPath }) {
     onNavigate(target);
     setMenuOpen(false);
   };
+  const menuItems = chrome.menuItems?.length ? chrome.menuItems : defaultMenuItems;
+  const defaultLogo = chrome.logoUrl || whiteLogo;
 
   return (
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
@@ -40,7 +49,7 @@ export default function SiteHeader({ onNavigate, currentPath }) {
         onMouseLeave={() => setLogoHovered(false)}
         onBlur={() => setLogoHovered(false)}
       >
-        <img src={logoHovered ? pinkLogo : whiteLogo} alt="Drishyam Films" />
+        <img src={logoHovered && !chrome.logoUrl ? pinkLogo : defaultLogo} alt="Drishyam Films" />
       </button>
       <nav aria-label="Primary navigation" />
       <button
@@ -68,26 +77,16 @@ export default function SiteHeader({ onNavigate, currentPath }) {
       >
         <div className="side-top">
           <button type="button" className="side-menu-brand" onClick={() => go("/")} aria-label="Drishyam Films home">
-            <img src={whiteLogo} alt="" />
+            <img src={defaultLogo} alt="" />
           </button>
           <button type="button" className="side-menu-close" onClick={() => setMenuOpen(false)} aria-label="Close menu">
             &times;
           </button>
         </div>
         <div className="side-links">
-          <button onClick={() => go("/film-details")}>
-            Our Films
-          </button>
-          <button onClick={() => go("/international-films")}> 
-            Drishyam Films International
-          </button>
-          <button onClick={() => go("/drishyam-play")}>
-            Drishyam Play
-          </button>
-
-          <button onClick={() => go("/contact-us")}>
-            Let&apos;s connect
-          </button>
+          {menuItems.map((item) => (
+            <button key={`${item.label}-${item.href}`} onClick={() => go(item.href)}>{item.label}</button>
+          ))}
         </div>
         <div className="side-contact">
           <p>START A CONVERSATION</p>

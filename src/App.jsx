@@ -27,11 +27,14 @@ import InternationalFilmsPage from "./pages/filmography/FilmCollectionPage";
 import DrishyamPlayPage from "./pages/filmography/DrishyamPlayPage";
 import LoadingOverlay from "./components/LoadingOverlay";
 import { applySiteSettings } from "./lib/siteSettings";
+import { getHomeContent } from "./data/homeData";
 
 export default function App() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [modal, setModal] = useState(null);
   const [appLoading, setAppLoading] = useState(true);
+  const [homeContent, setHomeContent] = useState(() => getHomeContent());
+  const [siteChrome, setSiteChrome] = useState({ header: {}, footer: {} });
   const { currentPath, routeVersion, navigate } = useNavigation();
   const isFilmDetailsEntry = currentPath.startsWith("/film-details/");
   const isFilmDetail = currentPath.startsWith("/drishyam-films/");
@@ -52,7 +55,10 @@ export default function App() {
     document.documentElement.dataset.theme = "light";
   }, []);
   useEffect(() => {
-    void applySiteSettings();
+    void applySiteSettings().then((settings) => {
+      setHomeContent(getHomeContent(settings));
+      setSiteChrome({ header: settings.header || {}, footer: settings.footer || {} });
+    });
   }, []);
   useTicketSound();
   const archivePath = currentPath.replace(/\/$/, "");
@@ -109,7 +115,7 @@ export default function App() {
           </linearGradient>
         </defs>
       </svg>
-      <SiteHeader onNavigate={navigate} currentPath={currentPath} />
+      {siteChrome.header.enabled !== false && <SiteHeader onNavigate={navigate} currentPath={currentPath} chrome={siteChrome.header} />}
       {hasOriginalFilmDetails ? (
         <FilmDetailsPage key={filmDetailsSlug} slug={filmDetailsSlug} />
       ) : isFilmDetailsEntry ? (
@@ -139,9 +145,10 @@ export default function App() {
             setActiveSlide={setActiveSlide}
             setModal={setModal}
             rotating={currentPath === "/"}
+            slides={homeContent.bannerSlides}
           />
-          <OurStoriesSection />
-          <FilmCatalog onNavigate={navigate} />
+          {homeContent.ourStory.enabled !== false && <OurStoriesSection content={homeContent.ourStory} />}
+          {homeContent.videoSection.enabled && <FilmCatalog onNavigate={navigate} films={homeContent.videoSection.films} />}
           {["/from-founder", "/meet-our-team"].includes(currentPath) && (
             <FromFounderPage key={routeVersion} onNavigate={navigate} />
           )}
@@ -149,13 +156,11 @@ export default function App() {
             <TeamDetailPage key={routeVersion} onNavigate={navigate} />
           )}
 
-          <ContactSection
-            onNavigate={navigate}
-          />
+          {homeContent.contact.enabled !== false && <ContactSection onNavigate={navigate} content={homeContent.contact} />}
           <JournalSection navigate={navigate} />
         </>
       )}
-      <SiteFooter onNavigate={navigate} />
+      {siteChrome.footer.enabled !== false && <SiteFooter onNavigate={navigate} chrome={siteChrome.footer} />}
       <VideoDialogs
         modal={modal}
         setModal={setModal}

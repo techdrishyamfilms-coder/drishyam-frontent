@@ -7,11 +7,12 @@ import TicketButton from "../components/TicketButton";
 import InternalLink from "../components/InternalLink";
 import Arrow from "../components/Arrow";
 
-export default function FilmCatalog({ onNavigate }) {
-  const { catalogRef, activeFilmIndex, nearCatalog } = useFilmCatalog();
+export default function FilmCatalog({ onNavigate, films: configuredFilms }) {
+  const filmItems = configuredFilms?.length ? configuredFilms : films;
+  const { catalogRef, activeFilmIndex, nearCatalog } = useFilmCatalog(filmItems.length);
   const overlayRef = useRef(null);
   const swipeStart = useRef(null);
-  const film = films[activeFilmIndex];
+  const film = filmItems[activeFilmIndex] || filmItems[0];
   const startVideoAt = (event, startAt) => {
     if (!startAt || !Number.isFinite(event.currentTarget.duration)) return;
     event.currentTarget.currentTime = Math.min(startAt, Math.max(0, event.currentTarget.duration - 0.1));
@@ -25,14 +26,14 @@ export default function FilmCatalog({ onNavigate }) {
     SIYA: "/film-details/siya",
     DHANAK: "/film-details/dhanak",
     NEWTON: "/film-details/newton",
-  }[film.title] || "/film-details";
+  }[film.title] || film.detailPath || "/film-details";
   const selectFilm = (index) => {
     const section = catalogRef.current;
     if (!section) return;
-    const next = Math.max(0, Math.min(films.length - 1, index));
+    const next = Math.max(0, Math.min(filmItems.length - 1, index));
     window.scrollTo({
       top: window.scrollY + section.getBoundingClientRect().top +
-        (section.offsetHeight - window.innerHeight) * ((next + 0.5) / films.length),
+        (section.offsetHeight - window.innerHeight) * ((next + 0.5) / filmItems.length),
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   };
@@ -55,7 +56,7 @@ export default function FilmCatalog({ onNavigate }) {
             swipeStart.current = null;
             if (Math.abs(delta) > 42) selectFilm(activeFilmIndex + (delta < 0 ? 1 : -1));
           }}>
-          {films.map((item, index) => (
+          {filmItems.map((item, index) => (
             <video key={item.title}
               className={`catalog-media ${index === activeFilmIndex ? "is-active" : ""}`}
               style={{ "--mobile-video-scale": item.mobileVideoScale }}
@@ -83,7 +84,7 @@ export default function FilmCatalog({ onNavigate }) {
             </div>
           </div>
           <nav className="catalog-dots" aria-label="Featured films">
-            {films.map((item, index) => (
+            {filmItems.map((item, index) => (
               <button key={item.title} type="button" className={index === activeFilmIndex ? "is-active" : ""}
                 aria-label={`Show ${item.title}`} aria-current={index === activeFilmIndex ? "true" : undefined}
                 onClick={() => selectFilm(index)}><span /></button>

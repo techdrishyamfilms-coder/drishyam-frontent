@@ -46,6 +46,44 @@ export const slides = [
   };
 });
 
+export function getHomeContent(settings = {}) {
+  const home = settings.home || {};
+  const bannerSetting = Array.isArray(home.bannerSlides) ? home.bannerSlides : [];
+  const videoSetting = Array.isArray(home.videoSection?.films) ? home.videoSection.films : [];
+
+  const bannerSlides = (bannerSetting.length ? bannerSetting : slides).map((slide, index) => {
+    const fallback = slides.find((item) => item.slug === slide.slug) || slides[index] || {};
+    return {
+    ...fallback,
+    ...slide,
+    poster: slide.poster || fallback.poster,
+    preview: slide.preview || fallback.preview,
+    mobilePreview: slide.mobilePreview || fallback.mobilePreview,
+    };
+  });
+
+  const videoFilms = (videoSetting.length ? videoSetting : films).map((film, index) => {
+    const fallback = films.find((item) => item.title.toLowerCase() === film.title?.toLowerCase()) || films[index] || {};
+    return {
+    ...fallback,
+    ...film,
+    video: film.video || fallback.video,
+    mobileVideoScale: film.mobileVideoScale || fallback.mobileVideoScale,
+    detailPath: film.detailPath || fallback.detailPath,
+    };
+  });
+
+  return {
+    bannerSlides,
+    ourStory: home.ourStory || {},
+    videoSection: {
+      enabled: home.videoSection?.enabled !== false,
+      films: videoFilms,
+    },
+    contact: home.contact || {},
+  };
+}
+
 // Mobile cover scale excludes the black bars encoded in each source video.
 export const films = [
   {

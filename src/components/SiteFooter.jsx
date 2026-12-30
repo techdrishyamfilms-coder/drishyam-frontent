@@ -1,9 +1,9 @@
 import NewsletterSection from "../sections/NewsletterSection";
-import { contactEmail, socialProfiles } from "../data/siteData";
+import { contactEmail as defaultContactEmail, socialProfiles } from "../data/siteData";
 import TicketButton from "./TicketButton";
 import pinkLogo from "../assets/logo/pink.png";
 
-const socialLinks = [
+const defaultSocialLinks = [
   ...socialProfiles,
   { platform: "Wikipedia", label: "Wikipedia", href: "https://en.wikipedia.org/wiki/Drishyam_Films" },
 ];
@@ -31,7 +31,21 @@ const SocialIcon = ({ platform }) =>
     </svg>
   );
 
-export default function SiteFooter({ onNavigate }) {
+const defaultFooterLinks = [
+  { group_key: "explore", label: "Our Films", href: "/film-details" },
+  { group_key: "explore", label: "Drishyam Films International", href: "/international-films" },
+  { group_key: "explore", label: "Drishyam Play", href: "/drishyam-play" },
+  { group_key: "explore", label: "Let's connect", href: "/contact-us" },
+  ...defaultSocialLinks.map((item) => ({ group_key: "connect", ...item })),
+];
+
+export default function SiteFooter({ onNavigate, chrome = {} }) {
+  const currentYear = new Date().getFullYear();
+  const email = chrome.email || defaultContactEmail;
+  const footerLinks = chrome.links?.length ? chrome.links : defaultFooterLinks;
+  const exploreLinks = footerLinks.filter((item) => item.group_key === "explore");
+  const connectLinks = footerLinks.filter((item) => item.group_key === "connect");
+
   const link = (event, target) => {
     event.preventDefault();
     onNavigate(target);
@@ -41,38 +55,21 @@ export default function SiteFooter({ onNavigate }) {
       <div className="footer-layout">
         <div className="footer-top">
           <div className="footer-brand footer-logo">
-            <img src={pinkLogo} alt="Drishyam Films" />
+            <img src={chrome.logoUrl || pinkLogo} alt="Drishyam Films" />
           </div>
-          <a className="footer-mail" href={`mailto:${contactEmail}`}>
-            {contactEmail} <span>↗</span>
+          <a className="footer-mail" href={`mailto:${email}`}>
+            {email} <span>↗</span>
           </a>
         </div>
         <div className="footer-columns">
           <div>
             <span className="footer-label">EXPLORE</span>
-            <a
-              href="/film-details"
-              onClick={(e) => link(e, "/film-details")}
-            >
-              Our Films
-            </a>
-            <a
-              href="/international-films"
-              onClick={(e) => link(e, "/international-films")}
-            >
-              Drishyam Films International
-            </a>
-            <a href="/drishyam-play" onClick={(e) => link(e, "/drishyam-play")}>
-              Drishyam Play
-            </a>
-            <a href="/contact-us" onClick={(e) => link(e, "/contact-us")}>
-              Let&apos;s connect
-            </a>
+            {exploreLinks.map((item) => <a key={`${item.label}-${item.href}`} href={item.href} onClick={(e) => item.href.startsWith("/") && link(e, item.href)}>{item.label}</a>)}
           </div>
           <div>
             <span className="footer-label">CONNECT</span>
-            {socialLinks.map(({ platform, label, href }) => (
-              <a key={platform} className="footer-social-link" href={href}>
+            {connectLinks.map(({ platform, label, href }) => (
+              <a key={`${label}-${href}`} className="footer-social-link" href={href}>
                 <SocialIcon platform={platform} />
                 {label}
               </a>
@@ -82,7 +79,7 @@ export default function SiteFooter({ onNavigate }) {
         </div>
       </div>
       <div className="footer-bottom">
-        <p>&copy; 2026 DRISHYAM FILMS. ALL RIGHTS RESERVED.</p>
+        <p>&copy; {currentYear} {chrome.copyrightText || "DRISHYAM FILMS. ALL RIGHTS RESERVED."}</p>
         <TicketButton
           type="button"
           className="footer-scroll-ticket"

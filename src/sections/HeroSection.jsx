@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
-import { slides, sliderVideos } from "../data/homeData";
+import { slides as defaultSlides, sliderVideos } from "../data/homeData";
 import TicketButton from "../components/TicketButton";
 import Arrow from "../components/Arrow";
 
-export default function HeroSection({ activeSlide, setActiveSlide, rotating }) {
+export default function HeroSection({ activeSlide, setActiveSlide, rotating, slides: configuredSlides }) {
+  const slides = configuredSlides?.length ? configuredSlides : defaultSlides;
   const start = useRef(null);
   const videoRef = useRef(null);
   const lastSlide = useRef(activeSlide);

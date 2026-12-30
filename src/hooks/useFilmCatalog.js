@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { films } from "../data/homeData";
 
-export default function useFilmCatalog() {
+export default function useFilmCatalog(itemCount = films.length) {
   const catalogRef = useRef(null);
   const [activeFilmIndex, setActiveFilmIndex] = useState(0);
   const [nearCatalog, setNearCatalog] = useState(false);
@@ -21,7 +21,7 @@ export default function useFilmCatalog() {
         ),
       );
       setActiveFilmIndex(
-        Math.min(films.length - 1, Math.floor(progress * films.length)),
+        Math.min(itemCount - 1, Math.floor(progress * itemCount)),
       );
     };
     const onScroll = () => {
@@ -36,6 +36,6 @@ export default function useFilmCatalog() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [itemCount]);
   return { catalogRef, activeFilmIndex, nearCatalog };
 }

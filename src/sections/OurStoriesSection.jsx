@@ -1,9 +1,20 @@
 import { useEffect, useRef, useState } from "react";
-import storyVideo from "../assets/videos/DrishyamFilms.mp4";
+import defaultStoryVideo from "../assets/videos/DrishyamFilms.mp4";
 import TicketButton from "../components/TicketButton";
 import Arrow from "../components/Arrow";
 
-export default function OurStoriesSection() {
+const defaultParagraphs = [
+  "Drishyam Films grew out of a deep love for Indian cinema and the belief that there was so much more of India to be seen on screen.",
+  "We have followed our instincts, worked with filmmakers we believe in and backed stories that have stayed with us.",
+  "In doing so, we have had the privilege of being part of independent Indian cinema's journey across the world.",
+  "We take pride in where our stories come from and remain curious about where they can take us.",
+];
+
+export default function OurStoriesSection({ content = {} }) {
+  const paragraphs = Array.isArray(content.paragraphs) && content.paragraphs.length
+    ? content.paragraphs
+    : defaultParagraphs;
+  const storyVideo = content.videoUrl || defaultStoryVideo;
   const videoRef = useRef(null);
   const attemptedAutoplay = useRef(false);
   const hasPlayedOnce = useRef(false);
@@ -28,9 +39,7 @@ export default function OurStoriesSection() {
       resumeMutedVideo = false;
       attemptedAutoplay.current = true;
       video.muted = true;
-      video.play().catch(() => {
-        // Keep the branded play overlay available if the browser blocks autoplay.
-      });
+      video.play().catch(() => {});
     }, { threshold: [0, 0.35] });
 
     observer.observe(video);
@@ -66,24 +75,14 @@ export default function OurStoriesSection() {
   return (
     <section className="premiere">
       <div className="premiere-copy">
-        <h2>Our <em>Story</em></h2>
-        <p>
-          Drishyam Films grew out of a deep love for Indian cinema and the belief that there was so much more of India to be seen on screen.
-        </p>
-        <p>
-          We have followed our instincts, worked with filmmakers we believe in and backed stories that have stayed with us.
-          screen.
-        </p>
-        <p>
-          In doing so, we have had the privilege of being part of independent Indian cinema’s journey across the world.
-        </p>
-        <p>We take pride in where our stories come from and remain curious about where they can take us.</p>
+        <h2>{content.headingPrefix || "Our"} <em>{content.headingEmphasis || "Story"}</em></h2>
+        {paragraphs.map((paragraph, index) => <p key={`${paragraph}-${index}`}>{paragraph}</p>)}
         <TicketButton
           as="a"
-          href="/film-details"
+          href={content.ctaUrl || "/film-details"}
           className="discover ticket-button"
         >
-          <span className="ticket-label">Explore Films</span> <Arrow />
+          <span className="ticket-label">{content.ctaLabel || "Explore Films"}</span> <Arrow />
         </TicketButton>
       </div>
       <div className="premiere-art premiere-story-art">
@@ -96,7 +95,7 @@ export default function OurStoriesSection() {
           controls
           preload="none"
           onPlaying={handlePlaying}
-          aria-label="Drishyam Films — Our Story"
+          aria-label="Drishyam Films - Our Story"
         />
         {(!started || showIntro) && (
           <button className="premiere-cover-play premiere-story-play" type="button" onClick={startStory}

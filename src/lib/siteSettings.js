@@ -55,9 +55,9 @@ export async function applySiteSettings() {
       headers: { Accept: "application/json" },
     });
 
-    if (!response.ok) return;
+    if (!response.ok) return {};
 
-    const { settings = {} } = await response.json();
+    const { settings = {}, home = {}, header = {}, footer = {} } = await response.json();
     const title = settings.og_title?.trim();
 
     document.querySelectorAll("[data-drishyam-site-setting]").forEach((element) => element.remove());
@@ -75,7 +75,9 @@ export async function applySiteSettings() {
 
     runMarkup(settings.header_script, document.head);
     runMarkup(settings.footer_script, document.body);
+    return { ...settings, home, header, footer };
   } catch {
     // The public site remains usable when the admin API is temporarily unavailable.
+    return {};
   }
 }
